@@ -1,17 +1,18 @@
 PS3DEV ?= /usr/local/ps3dev
 PSL1GHT ?= $(PS3DEV)
 export PS3DEV PSL1GHT
-TITLE := Hello world!
+TITLE := PS3 Display Lab
 APPID := HWLD00004
 .DEFAULT_GOAL := all
 include $(PSL1GHT)/ppu_rules
 
 .PHONY: all clean
-all: hello.pkg
+all: ps3-display-lab.pkg
 
-hello.elf: main.c Makefile
+ps3-display-lab.elf: main.c Makefile
 	$(CC) $(MACHDEP) -O2 -Wall -Wextra $(LIBPSL1GHT_INC) main.c -o $@ \
 		$(LIBPSL1GHT_LIB) -lrsx -lgcm_sys -lsysutil -lio -lrt -llv2
 
 clean:
-	rm -rf build hello.elf hello.self hello.fake.self hello.pkg hello.gnpdrm.pkg
+	rm -rf build ps3-display-lab.elf ps3-display-lab.self ps3-display-lab.fake.self \
+		ps3-display-lab.pkg ps3-display-lab.gnpdrm.pkg
