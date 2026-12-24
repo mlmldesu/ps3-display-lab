@@ -13,7 +13,9 @@ pkg: ps3-display-lab.pkg
 
 # PSL1GHT creates the distribution package as a side effect of the .pkg rule.
 # Refresh the stripped ELF and staging directory on every packaging run.
-ps3-display-lab.self: prepare-package
+.PHONY: force-self
+ps3-display-lab.self: force-self
+ps3-display-lab.pkg: prepare-package
 prepare-package:
 	rm -rf build/pkg
 	rm -f ps3-display-lab.pkg ps3-display-lab.gnpdrm.pkg
