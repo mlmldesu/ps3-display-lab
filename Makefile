@@ -18,7 +18,7 @@ ps3-display-lab.self: force-self
 ps3-display-lab.pkg: prepare-package
 prepare-package:
 	mkdir -p "$(BUILDDIR)"
-	cd "$(BUILDDIR)" && rm -rf ./pkg
+	CDPATH= cd -- "$(BUILDDIR)" && rm -rf ./pkg
 	rm -f ps3-display-lab.pkg ps3-display-lab.gnpdrm.pkg
 
 ps3-display-lab.elf: main.c Makefile
